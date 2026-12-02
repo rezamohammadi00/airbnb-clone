@@ -4,7 +4,8 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { accommodations } from "@/db/schema";
 import { PageHeader } from "@/components/shared/pageHeader";
-import { DatePickerWithRange } from "@/components/shared/datePickerWithRange";
+//Local Imports
+import { CreateReservationBox } from "./createReservationBox";
 
 export default async function AccommodationDetailPage({
   params,
@@ -17,22 +18,30 @@ export default async function AccommodationDetailPage({
     .from(accommodations)
     .where(eq(accommodations.id, id));
 
+  const accommodation = rows?.[0];
+
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={rows?.[0]?.name ?? ""}
-        description={rows?.[0]?.description ?? ""}
-      />
+      <PageHeader title="جزئیات اقامتگاه" />
       <div className="relative w-full h-[60vh] overflow-hidden rounded-xl">
         <Image
           fill
           src={"/images/card-placeholder.webp"}
-          alt={""}
+          alt={accommodation.name}
           className="object-cover w-full"
         />
       </div>
-      <div>
-        <DatePickerWithRange />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {/* right */}
+        <div className="col-span-2 flex flex-col gap-4">
+          <h3 className="text-lg font-semibold">{accommodation.name}</h3>
+          <p className="text-muted-foreground">
+            {accommodation?.description ??
+              "توضیحاتی برای این اقامتگاه در دسترس نیست."}
+          </p>
+        </div>
+        {/* left */}
+        <CreateReservationBox accommodation={accommodation} />
       </div>
     </div>
   );

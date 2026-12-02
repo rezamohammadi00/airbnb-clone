@@ -1,10 +1,6 @@
-"use client";
-
-import * as React from "react";
-// import { addDays, format } from "date-fns"
-import { CalendarIcon } from "lucide-react";
 import { type DateRange } from "react-day-picker";
-
+import { CalendarIcon } from "lucide-react";
+//Global Imports
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -13,6 +9,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+
+type IDatePickerWithRangeProps = {
+  label?: string;
+  placeholder?: string;
+  date: DateRange | undefined;
+  setDate: (date: DateRange | undefined) => void;
+};
 
 const formatJalali = (d: Date) =>
   new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
@@ -24,17 +27,12 @@ const formatJalali = (d: Date) =>
 export function DatePickerWithRange({
   label = "بازه تاریخ",
   placeholder = "انتخاب تاریخ",
-}) {
-  const [date, setDate] = React.useState<DateRange | undefined>(
-    undefined,
-    //   {
-    //   from: new Date(new Date().getFullYear(), 0, 20),
-    //   to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
-    // }
-  );
-
+  date,
+  setDate,
+}: IDatePickerWithRangeProps) {
   return (
-    <Field className="mx-auto w-60">
+    <Field className="mx-auto">
+      {/* w-60 */}
       <FieldLabel htmlFor="date-picker-range">{label}</FieldLabel>
       <Popover>
         <PopoverTrigger
@@ -48,8 +46,6 @@ export function DatePickerWithRange({
               {date?.from ? (
                 date.to ? (
                   <>
-                    {/* {format(date.from, "LLL dd, y")} -{" "}
-                    {format(date.to, "LLL dd, y")} */}
                     {formatJalali(date.from)} - {formatJalali(date.to)}
                   </>
                 ) : (
