@@ -6,6 +6,10 @@ export const ROUTES = {
   accommodation: {
     getHref: ({ id }: { id: string }) => `/accommodations/${id}`,
   },
+  reservations: {
+    getHref: (userId?: string) =>
+      `/app/reservations${userId ? `?userId=${userId}` : ""}`,
+  },
   // dynamic routes: use functions
   // blog: {
   //   list: "/blog",

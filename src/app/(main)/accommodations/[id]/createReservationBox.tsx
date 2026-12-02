@@ -39,20 +39,28 @@ export const CreateReservationBox = ({
       });
     }
 
-    await createReservation({
-      accommodationId: accommodation.id,
-      checkIn: date?.from?.toISOString() ?? "",
-      checkOut: date?.to?.toISOString() ?? "",
-      totalPrice,
-    });
+    try {
+      await createReservation({
+        accommodationId: accommodation.id,
+        checkIn: date?.from?.toISOString() ?? "",
+        checkOut: date?.to?.toISOString() ?? "",
+        totalPrice,
+      });
 
-    setDate(undefined);
-    
-    toast.add({
-      type: "success",
-      title: "اقامتگاه ثبت شد",
-      description: "اقامتگاه شما با موفقیت ثبت شد",
-    });
+      setDate(undefined);
+
+      toast.add({
+        type: "success",
+        title: "اقامتگاه ثبت شد",
+        description: "اقامتگاه شما با موفقیت ثبت شد",
+      });
+    } catch {
+      toast.add({
+        type: "error",
+        title: "خطا در ثبت اقامتگاه",
+        description: "مشکلی در ثبت اقامتگاه شما به وجود آمد",
+      });
+    }
   };
 
   return (

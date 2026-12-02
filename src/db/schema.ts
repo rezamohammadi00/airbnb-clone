@@ -109,4 +109,4 @@ export const reservations = pgTable("reservations", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 });
-export type IReservation = typeof accommodations.$inferSelect;
+export type IReservation = typeof reservations.$inferSelect;
