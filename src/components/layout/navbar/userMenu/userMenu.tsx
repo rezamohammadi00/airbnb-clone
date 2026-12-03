@@ -16,10 +16,10 @@ import { ModeToggle } from "./modeToggle";
 
 const t = COPY.userMenu;
 const USER_LINKS = [
-  { label: t.links.trips, href: "/trips" },
-  { label: t.links.favorites, href: "/favorites" },
+  // { label: t.links.trips, href: "/trips" },
+  // { label: t.links.favorites, href: "/favorites" },
   { label: t.links.reservations, href: ROUTES.reservations.getHref() },
-  { label: t.links.properties, href: "/properties" },
+  // { label: t.links.properties, href: "/properties" },
   { label: "ثبت اقامتگاه جدید", href: "/accommodations/create" },
 ];
 
