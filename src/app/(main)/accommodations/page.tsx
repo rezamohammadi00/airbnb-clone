@@ -8,6 +8,7 @@ import { accommodations, favorites } from "@/db/schema";
 import { ROUTES } from "@/lib/routes";
 import { PageHeader } from "@/components/shared/pageHeader";
 import { AccommodationCard } from "@/components/shared/accommodationCard";
+import { Container } from "@/components/shared/container";
 
 export default async function AccommodationsPage() {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -25,24 +26,26 @@ export default async function AccommodationsPage() {
     );
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="اقامتگاها"
-        description="برای ثبت اقامتگاه فرم زیر را تکمیل کنید."
-      />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-4">
-        {rows.map((i) => (
-          <Link
-            key={i.accommodations.id}
-            href={ROUTES.accommodation.getHref({ id: i.accommodations.id })}
-          >
-            <AccommodationCard
-              accommodation={i.accommodations}
-              isFavorited={!!i?.favorites?.id}
-            />
-          </Link>
-        ))}
+    <Container>
+      <div className="space-y-6">
+        <PageHeader
+          title="اقامتگاها"
+          description="برای ثبت اقامتگاه فرم زیر را تکمیل کنید."
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-4">
+          {rows.map((i) => (
+            <Link
+              key={i.accommodations.id}
+              href={ROUTES.accommodation.getHref({ id: i.accommodations.id })}
+            >
+              <AccommodationCard
+                accommodation={i.accommodations}
+                isFavorited={!!i?.favorites?.id}
+              />
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </Container>
   );
 }
